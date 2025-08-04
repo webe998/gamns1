@@ -1,0 +1,1 @@
+{"flutter":{"platforms":{"android":{"default":{"projectId":"ganms-ai","appId":"1:330755538907:android:d2bed3b6ea6da5130a31fe","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"ganms-ai","configurations":{"android":"1:330755538907:android:d2bed3b6ea6da5130a31fe","web":"1:330755538907:web:b1fec599bfbcf7860a31fe"}}}}}}

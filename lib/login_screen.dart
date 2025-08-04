@@ -1,0 +1,134 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'auth_service.dart';
+
+class LoginScreen extends StatefulWidget {
+  const LoginScreen({super.key});
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  final _phoneController = TextEditingController();
+  final _otpController = TextEditingController();
+  bool _otpSent = false;
+  bool _isLoading = false;
+  String? _errorMessage;
+
+  @override
+  Widget build(BuildContext context) {
+    final authService = Provider.of<AuthService>(context, listen: false);
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Phone Authentication'),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (!_otpSent) ...[
+              TextField(
+                key: const ValueKey('phoneField'),
+                controller: _phoneController,
+                decoration: const InputDecoration(
+                  labelText: 'Phone Number (e.g., +1 650-555-3434)',
+                  border: OutlineInputBorder(),
+                ),
+                keyboardType: TextInputType.phone,
+              ),
+              const SizedBox(height: 16),
+              ElevatedButton(
+                key: const ValueKey('sendOtpButton'),
+                onPressed: _isLoading
+                    ? null
+                    : () async {
+                        setState(() {
+                          _isLoading = true;
+                          _errorMessage = null;
+                        });
+                        await authService.verifyPhoneNumber(
+                          _phoneController.text,
+                          verificationCompleted: (credential) async {
+                            await authService.signInWithCredential(credential.smsCode!);
+                            setState(() {
+                              _isLoading = false;
+                            });
+                          },
+                          verificationFailed: (e) {
+                            setState(() {
+                              _errorMessage = e.message;
+                              _isLoading = false;
+                            });
+                          },
+                          codeSent: (verificationId, resendToken) {
+                            setState(() {
+                              _otpSent = true;
+                              _isLoading = false;
+                            });
+                          },
+                          codeAutoRetrievalTimeout: (verificationId) {},
+                        );
+                      },
+                child: _isLoading
+                    ? const CircularProgressIndicator(
+                        valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                      )
+                    : const Text('Send OTP'),
+              ),
+            ] else ...[
+              TextField(
+                key: const ValueKey('otpField'),
+                controller: _otpController,
+                decoration: const InputDecoration(
+                  labelText: 'OTP',
+                  border: OutlineInputBorder(),
+                ),
+                keyboardType: TextInputType.number,
+              ),
+              const SizedBox(height: 16),
+              ElevatedButton(
+                key: const ValueKey('verifyOtpButton'),
+                onPressed: _isLoading
+                    ? null
+                    : () async {
+                        setState(() {
+                          _isLoading = true;
+                          _errorMessage = null;
+                        });
+                        try {
+                          await authService
+                              .signInWithCredential(_otpController.text);
+                        } catch (e) {
+                          setState(() {
+                            _errorMessage = "Invalid OTP or error signing in.";
+                          });
+                        } finally {
+                          setState(() {
+                            _isLoading = false;
+                          });
+                        }
+                      },
+                child: _isLoading
+                    ? const CircularProgressIndicator(
+                        valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                      )
+                    : const Text('Verify & Sign In'),
+              ),
+            ],
+            if (_errorMessage != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 16),
+                child: Text(
+                  _errorMessage!,
+                  style: const TextStyle(color: Colors.red),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}

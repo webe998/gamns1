@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "330755538907",
+    "project_id": "ganms-ai",
+    "storage_bucket": "ganms-ai.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:330755538907:android:d2bed3b6ea6da5130a31fe",
+        "android_client_info": {
+          "package_name": "com.gamns.com"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBD6p3T9t3G1jKdFh0atcZgxt2-n2Qzq0w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
