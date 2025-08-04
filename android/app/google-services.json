@@ -12,7 +12,20 @@
           "package_name": "com.gamns.com"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "330755538907-o7rnlkpq713b02ipmhv6s5pvsr557ges.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.gamns.com",
+            "certificate_hash": "b28482a9251935838ba47ab4491ad2c357432a6f"
+          }
+        },
+        {
+          "client_id": "330755538907-kgrpl02hv73ag8m4eucdpju8e8frsqoq.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyBD6p3T9t3G1jKdFh0atcZgxt2-n2Qzq0w"
@@ -20,7 +33,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "330755538907-kgrpl02hv73ag8m4eucdpju8e8frsqoq.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

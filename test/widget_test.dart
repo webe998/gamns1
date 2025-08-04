@@ -7,24 +7,34 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mockito/annotations.dart';
+import 'package:mockito/mockito.dart';
+import 'package:myapp/auth_service.dart';
+import 'package:myapp/home_screen.dart';
+import 'package:myapp/login_screen.dart';
 
 import 'package:myapp/main.dart';
+import 'package:provider/provider.dart';
 
+import 'widget_test.mocks.dart';
+
+@GenerateMocks([AuthService])
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('Renders LoginScreen when not authenticated',
+      (WidgetTester tester) async {
+    final authService = MockAuthService();
+    when(authService.user).thenAnswer((_) => Stream.value(null));
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    await tester.pumpWidget(
+      Provider<AuthService>(
+        create: (_) => authService,
+        child: const MyApp(),
+      ),
+    );
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
     await tester.pump();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.byType(LoginScreen), findsOneWidget);
+    expect(find.byType(HomeScreen), findsNothing);
   });
 }

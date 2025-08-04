@@ -42,7 +42,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 key: const ValueKey('phoneField'),
                 controller: _phoneController,
                 decoration: const InputDecoration(
-                  labelText: 'Phone Number (e.g., +1 650-555-3434)',
+                  labelText: '10-digit Phone Number',
                   border: OutlineInputBorder(),
                 ),
                 keyboardType: TextInputType.phone,
@@ -53,13 +53,14 @@ class _LoginScreenState extends State<LoginScreen> {
                 onPressed: _isLoading
                     ? null
                     : () async {
-                        developer.log('Send OTP button pressed for: ${_phoneController.text}');
+                        final phoneNumber = "+91${_phoneController.text}";
+                        developer.log('Send OTP button pressed for: $phoneNumber');
                         setState(() {
                           _isLoading = true;
                           _errorMessage = null;
                         });
                         await authService.verifyPhoneNumber(
-                          _phoneController.text,
+                          phoneNumber,
                           verificationCompleted: (credential) async {
                             developer.log('Phone verification completed automatically.');
                             await authService.signInWithCredential(credential.smsCode!);
