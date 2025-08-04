@@ -1,3 +1,4 @@
+import 'dart:developer' as developer;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'auth_service.dart';
@@ -17,8 +18,15 @@ class _LoginScreenState extends State<LoginScreen> {
   String? _errorMessage;
 
   @override
+  void initState() {
+    super.initState();
+    developer.log('LoginScreen initialized.');
+  }
+
+  @override
   Widget build(BuildContext context) {
     final authService = Provider.of<AuthService>(context, listen: false);
+    developer.log('LoginScreen build method called. OTP sent: $_otpSent');
 
     return Scaffold(
       appBar: AppBar(
@@ -45,6 +53,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 onPressed: _isLoading
                     ? null
                     : () async {
+                        developer.log('Send OTP button pressed for: ${_phoneController.text}');
                         setState(() {
                           _isLoading = true;
                           _errorMessage = null;
@@ -52,24 +61,29 @@ class _LoginScreenState extends State<LoginScreen> {
                         await authService.verifyPhoneNumber(
                           _phoneController.text,
                           verificationCompleted: (credential) async {
+                            developer.log('Phone verification completed automatically.');
                             await authService.signInWithCredential(credential.smsCode!);
                             setState(() {
                               _isLoading = false;
                             });
                           },
                           verificationFailed: (e) {
+                            developer.log('Phone verification failed.', error: e);
                             setState(() {
                               _errorMessage = e.message;
                               _isLoading = false;
                             });
                           },
                           codeSent: (verificationId, resendToken) {
+                            developer.log('OTP code sent, verification ID: $verificationId');
                             setState(() {
                               _otpSent = true;
                               _isLoading = false;
                             });
                           },
-                          codeAutoRetrievalTimeout: (verificationId) {},
+                          codeAutoRetrievalTimeout: (verificationId) {
+                            developer.log('Code auto-retrieval timeout, verification ID: $verificationId');
+                          },
                         );
                       },
                 child: _isLoading
@@ -94,6 +108,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 onPressed: _isLoading
                     ? null
                     : () async {
+                        developer.log('Verify OTP button pressed with OTP: ${_otpController.text}');
                         setState(() {
                           _isLoading = true;
                           _errorMessage = null;
@@ -101,7 +116,9 @@ class _LoginScreenState extends State<LoginScreen> {
                         try {
                           await authService
                               .signInWithCredential(_otpController.text);
-                        } catch (e) {
+                          developer.log('Sign in with OTP successful.');
+                        } catch (e, s) {
+                          developer.log('Error signing in with OTP.', error: e, stackTrace: s);
                           setState(() {
                             _errorMessage = "Invalid OTP or error signing in.";
                           });
