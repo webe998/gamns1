@@ -1,0 +1,26 @@
+[
+    {
+        "key": "ctrl+r",
+        "command": "dart.hotReload",
+        "when": "dart-code:anyProjectLoaded"
+    },
+    {
+        "key": "ctrl+shift+r",
+        "command": "dart.hotRestart",
+        "when": "dart-code:anyProjectLoaded"
+    },
+    {
+        "key": "ctrl+shift+d",
+        "command": "dart.openDevTools",
+        "when": "dart-code:anyProjectLoaded"
+    },
+    {
+        "key": "ctrl+shift+e",
+        "command": "flutter.selectDevice",
+        "when": "dart-code:anyProjectLoaded"
+    },
+    {
+        "key": "f6",
+        "command": "flutter.launchEmulator"
+    }
+]

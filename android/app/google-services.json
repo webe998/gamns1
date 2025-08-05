@@ -14,11 +14,11 @@
       },
       "oauth_client": [
         {
-          "client_id": "330755538907-o7rnlkpq713b02ipmhv6s5pvsr557ges.apps.googleusercontent.com",
+          "client_id": "330755538907-sl4660ceajtu5al97gmj71rvvcpfl7ju.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.gamns.com",
-            "certificate_hash": "b28482a9251935838ba47ab4491ad2c357432a6f"
+            "certificate_hash": "16a2ffc9f7a6895f9b3b15851ef5368da395bb44"
           }
         },
         {

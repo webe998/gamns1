@@ -5,7 +5,6 @@
 // gestures. You can also use WidgetTester to find child widgets in the widget
 // tree, read text, and verify that the values of widget properties are correct.
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
@@ -23,7 +22,7 @@ void main() {
   testWidgets('Renders LoginScreen when not authenticated',
       (WidgetTester tester) async {
     final authService = MockAuthService();
-    when(authService.user).thenAnswer((_) => Stream.value(null));
+    when(authService.authStateChanges).thenAnswer((_) => Stream.value(null));
 
     await tester.pumpWidget(
       Provider<AuthService>(

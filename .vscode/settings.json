@@ -1,3 +1,14 @@
 {
-  "IDX.agenticWorkspace": true
+  "dart.flutterHotReloadOnSave": "always",
+  "dart.hotReloadOnSave": "always",
+  "files.autoSave": "afterDelay",
+  "files.autoSaveDelay": 1000,
+  "dart.previewFlutterUiGuides": true,
+  "dart.previewFlutterUiGuidesCustomTracking": true,
+  "dart.flutterOutline": true,
+  "dart.closingLabels": true,
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll": true
+  }
 }
